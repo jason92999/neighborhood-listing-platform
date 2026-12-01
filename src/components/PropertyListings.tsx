@@ -1,19 +1,47 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import PropertyCard from './PropertyCard';
 import { Property } from '../types/property';
 
-interface Props {
-  properties: Property[];
-}
-
-export default function PropertyListings({ properties }: Props) {
+export default function PropertyListings() {
+  const [properties, setProperties] = useState<Property[]>([]);
   const [maxPrice, setMaxPrice] = useState('');
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    async function fetchProperties() {
+      try {
+        const response = await fetch('/api/properties');
+
+        if (!response.ok) {
+          throw new Error('Failed to load properties.');
+        }
+
+        const data: Property[] = await response.json();
+        setProperties(data);
+      } catch {
+        setError('Unable to load properties. Please try again.');
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchProperties();
+  }, []);
 
   const filteredProperties = properties.filter((property) => {
     return maxPrice === '' || property.price <= Number(maxPrice);
   });
+
+  if (loading) {
+    return <p className="text-gray-600">Loading properties...</p>;
+  }
+
+  if (error) {
+    return <p role="alert" className="text-red-600">{error}</p>;
+  }
 
   return (
     <section aria-label="Property Listings">
@@ -55,10 +83,7 @@ export default function PropertyListings({ properties }: Props) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filteredProperties.map((property) => (
-          <PropertyCard
-            key={property.property_id}
-            property={property}
-          />
+          <PropertyCard key={property.id} property={property} />
         ))}
       </div>
 
