@@ -63,6 +63,8 @@
     "city": "Pasadena",
     "state": "CA",
     "zip_code": "91105",
+    "latitude": 34.1478,
+    "longitude": -118.1445,
     "price": 1895000,
     "bedrooms": 5,
     "bathrooms": 4.0,
