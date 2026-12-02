@@ -1,5 +1,4 @@
-﻿import React from 'react';
-import { Property } from '../types/property';
+﻿import { Property } from '../types/property';
 
 interface PropertyCardProps {
   property: Property;
@@ -11,11 +10,11 @@ export default function PropertyCard({ property }: PropertyCardProps) {
       <div className="p-4 flex-1 flex flex-col justify-between">
         <div>
           <h3 className="text-lg font-semibold text-gray-900">
-            {property.address}
+            {property.title}
           </h3>
 
           <address className="not-italic text-sm text-gray-500 mt-1 mb-2">
-            {property.city}, {property.state} {property.zip_code}
+            {property.address}
           </address>
 
           <p className="text-xl font-bold text-gray-900 mb-3">
@@ -27,18 +26,18 @@ export default function PropertyCard({ property }: PropertyCardProps) {
             <li>|</li>
             <li>{property.bathrooms} Baths</li>
             <li>|</li>
-            <li>{property.square_feet.toLocaleString()} sqft</li>
+            <li>{property.sqft.toLocaleString()} sqft</li>
           </ul>
 
-          <p className="text-sm text-gray-600">
-            {property.amenities.join(', ')}
+          <p className="text-sm text-gray-600 capitalize">
+            {property.property_type.replace('-', ' ')}
           </p>
         </div>
 
         <a
-          href={`/properties/${property.property_id}`}
+          href={`/properties/${property.id}`}
           className="inline-block text-center bg-blue-600 text-white text-sm font-medium py-2 px-4 rounded hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 mt-4"
-          aria-label={`View details for ${property.address}`}
+          aria-label={`View details for ${property.title}`}
         >
           View Details
         </a>

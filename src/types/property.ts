@@ -1,19 +1,26 @@
 export interface Sponsor {
-  sponsor_id: string;
-  name: string;
-  category: string;
+  id: string;
+  business_name: string;
+  description: string | null;
+  image_url: string | null;
+  image_alt: string | null;
+  link_url: string | null;
+  active_status: boolean;
 }
 
 export interface Property {
-  property_id: string;
+  id: string;
+  owner_id: string;
+  title: string;
   address: string;
-  city: string;
-  state: string;
-  zip_code: string;
+  property_type: "single-family" | "condo" | "townhouse";
   price: number;
   bedrooms: number;
   bathrooms: number;
-  square_feet: number;
-  amenities: string[];
-  local_sponsors: Sponsor[];
+  sqft: number;
+  image_url: string | null;
+  image_alt: string | null;
+  status: "unapproved" | "approved" | "rejected";
+  created_at: string;
+  updated_at: string;
 }
