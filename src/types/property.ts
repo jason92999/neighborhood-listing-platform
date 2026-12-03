@@ -1,3 +1,4 @@
+
 export interface Sponsor {
   id: string;
   business_name: string;
@@ -20,6 +21,9 @@ export interface Property {
   sqft: number;
   image_url: string | null;
   image_alt: string | null;
+  zip_code: string | null;
+  latitude: number | null;
+  longitude: number | null;
   status: "unapproved" | "approved" | "rejected";
   created_at: string;
   updated_at: string;

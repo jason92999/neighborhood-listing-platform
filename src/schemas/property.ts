@@ -1,3 +1,4 @@
+
 import { z } from "zod";
 
 export const propertySchema = z.object({
@@ -10,4 +11,7 @@ export const propertySchema = z.object({
   sqft: z.number().int().positive(),
   image_url: z.string().nullable().optional(),
   image_alt: z.string().nullable().optional(),
+  zip_code: z.string().regex(/^\d{5}$/).nullable().optional(),
+  latitude: z.number().min(-90).max(90).nullable().optional(),
+  longitude: z.number().min(-180).max(180).nullable().optional(),
 }).strict();

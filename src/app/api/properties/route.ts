@@ -10,7 +10,7 @@ export async function GET() {
   const { data, error } = await supabase
     .from("properties")
     .select(
-      "id, owner_id, title, address, property_type, price, bedrooms, bathrooms, sqft, image_url, image_alt, status, created_at, updated_at"
+      "id, owner_id, title, address, property_type, price, bedrooms, bathrooms, sqft, image_url, image_alt, zip_code, latitude, longitude, status, created_at, updated_at"
     )
     .order("created_at", { ascending: false });
 

@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import properties from "@/data/generated/properties-valid.json";
+import MatchedSponsor from "@/components/MatchedSponsor";
 
 export default async function PropertyDetailsPage({
   params,
@@ -50,15 +51,13 @@ export default async function PropertyDetailsPage({
           ))}
         </ul>
 
-        <h2 className="text-xl font-bold mb-3">Local Sponsors</h2>
+        <h2 className="text-xl font-bold mb-3">Local Sponsor</h2>
 
-        <ul className="list-disc pl-6">
-          {property.local_sponsors.map((sponsor) => (
-            <li key={sponsor.sponsor_id}>
-              {sponsor.name} - {sponsor.category}
-            </li>
-          ))}
-        </ul>
+        <MatchedSponsor
+          propertyZip={property.zip_code}
+          propertyLatitude={property.latitude}
+          propertyLongitude={property.longitude}
+        />
       </div>
     </main>
   );
